@@ -5,21 +5,18 @@ const API_KEY = import.meta.env.VITE_API_KEY;
  * @returns {Promise<Object>}
  */
 
-export const fetchCurrentWeather = async () => {
-    let lat = 40.0456;
-    let lon = -86.0087;    
-
-    try {
+export const fetchCurrentWeather = async (lat, lon) => {
+  try {
     const response = await fetch(
-        `https://api.openweathermap.org/data/4.0/onecall/current?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=imperial`
+      `https://api.openweathermap.org/data/4.0/onecall/current?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=imperial`
     )
 
-    const data = response.json();
-    return data;
+  const data = response.json();
+  return data;
 
-    } catch (error) {
+  } catch (error) {
     console.error('Error fetching data', error);
-    }
+  } 
 };
 
   

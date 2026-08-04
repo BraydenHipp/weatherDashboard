@@ -1,5 +1,7 @@
-export function SearchButton() {
-    return (
-        <button>Search</button>
-    )
+export function SearchButton( { onSearch } ) { // Here with onsearch you're passing a function
+  return (
+    <button type="button" onClick={onSearch}>
+      Search
+    </button>
+  )
 }
