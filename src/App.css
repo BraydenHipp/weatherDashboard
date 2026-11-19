@@ -4,6 +4,7 @@
 .temp-container {
   border-style: solid;
   border-color: white;    
+  border-width: 1px;
 }
 
 /*
@@ -12,12 +13,50 @@
 .feels-like-container {
   border-style: solid;
   border-color: white;
+  border-width: 1px;
 }
 
 /*
-Sunrise Sunset Container
+  Sunrise Sunset Container
 */
 .sunrise-sunset-container {
   border-style: solid;
   border-color: white;
+  border-width: 1px;
+}
+
+/*
+  Location Bar Container
+*/
+.location-bar-container {
+  border-style: solid;
+  border-color: white;
+  border-width: 1px;
+}
+
+/*
+  Search Bar
+*/
+.search-bar-container {
+  border-style: solid;
+  border-color: white;
+  border-width: 1px;
+}
+
+/*
+  UV Index Container
+*/
+.uv-index-container {
+  border-style: solid;
+  border-color: white;
+  border-width: 1px;
+}
+
+/*
+  Wind Container
+*/
+.wind-container {
+  border-style: solid;
+  border-color: white;
+  border-width: 1px;
 }

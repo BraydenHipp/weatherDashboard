@@ -1,3 +1,4 @@
+import { UVIndexContainer } from './components/UVIndexContainer';
 import { fetchCurrentWeather } from './services/currentWeatherService';
 import { fetchGeolocation } from './services/geolocationService';
 import { useState } from 'react';
@@ -7,6 +8,8 @@ import { TempContainer } from './components/TempContainer';
 import { fetchDailyForecast } from './services/dailyForcast';
 import { FeelsLikeContainer } from './components/FeelsLikeContainer';
 import { SunriseSunsetContainer } from './components/SunriseSunsetContainer';
+import { WindContainer } from './components/WindContainer';
+import { fetchWeeklyForecast } from './services/WeeklyForecast';
 import './App.css'
 
 function App() {
@@ -15,6 +18,7 @@ function App() {
   const [currentWeather, setCurrentWeather] = useState(null);
   const [geoLoc, setGeoLoc] = useState(null);
   const [dailyWeather, setDailyWeather] = useState(null);
+  const [SevenDayForecast, SetSevenDayForecast] = useState(null);
   
   const queryData = async ( {cityName, stateCode} ) => {
 
@@ -34,14 +38,13 @@ function App() {
       const lon = geoLoc[0].lon;
   
       const currentWeather = await fetchCurrentWeather(lat, lon);
-  
       setCurrentWeather(currentWeather);
-      console.log(currentWeather);
-
+    
       const dailyForecast = await fetchDailyForecast(lat, lon);
-      console.log(dailyForecast)
       setDailyWeather(dailyForecast);
-
+      
+      const SevenDayForecast = await fetchWeeklyForecast(lat, lon);
+      SetSevenDayForecast(SevenDayForecast);
       
       
     } catch (error) {
@@ -52,15 +55,17 @@ function App() {
 
 
   }
-
+  
   if (loading === false) {
     return (
       <>
         <SearchBar onSearch={queryData}/>
         <LocationBar geoLoc={geoLoc}/>
+        <SunriseSunsetContainer currentWeather={currentWeather}/>
         <TempContainer currentWeather={currentWeather} dailyWeather={dailyWeather}/>
         <FeelsLikeContainer currentWeather={currentWeather} dailyWeather={dailyWeather}/>
-        <SunriseSunsetContainer currentWeather={currentWeather}/>
+        <UVIndexContainer currentWeather={currentWeather} />        
+        <WindContainer currentWeather={currentWeather} />
       </>
 
     )

@@ -3,6 +3,7 @@ import { SearchInput } from "./SearchInput";
 import { StateDropdown } from "./StateDropdown";
 import { useRef } from "react";
 
+
 export function SearchBar( {onSearch} ) {
   // useRef(null) initializes a useRef object with it's current property set to null
   const cityRef = useRef(null);
@@ -21,7 +22,7 @@ export function SearchBar( {onSearch} ) {
   }
 
   return (
-    <div>
+    <div className="search-bar-container">
       <SearchButton onSearch={handleSearch}/>
       <SearchInput cityRef={cityRef}/>
       <StateDropdown stateRef={stateRef}/>
