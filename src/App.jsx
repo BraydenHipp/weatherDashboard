@@ -10,6 +10,7 @@ import { FeelsLikeContainer } from './components/FeelsLikeContainer';
 import { SunriseSunsetContainer } from './components/SunriseSunsetContainer';
 import { WindContainer } from './components/WindContainer';
 import { fetchWeeklyForecast } from './services/WeeklyForecast';
+import { SevenDayForecastComponent } from './components/SevenDayForecastComponent';
 import './App.css'
 
 function App() {
@@ -28,7 +29,7 @@ function App() {
 
       const geoLoc = await fetchGeolocation(cityName, stateCode);
       setGeoLoc(geoLoc);
-      console.log(geoLoc);
+      
 
       if (!geoLoc || geoLoc.length === 0) {
         console.error('Failed to get location data');
@@ -43,9 +44,9 @@ function App() {
       const dailyForecast = await fetchDailyForecast(lat, lon);
       setDailyWeather(dailyForecast);
       
-      const SevenDayForecast = await fetchWeeklyForecast(lat, lon);
-      SetSevenDayForecast(SevenDayForecast);
-      
+      const weeklyForecast = await fetchWeeklyForecast(lat, lon);
+      SetSevenDayForecast(weeklyForecast);
+      console.log(weeklyForecast);
       
     } catch (error) {
       console.error('Error fetching API data from queryData', error);
@@ -66,6 +67,15 @@ function App() {
         <FeelsLikeContainer currentWeather={currentWeather} dailyWeather={dailyWeather}/>
         <UVIndexContainer currentWeather={currentWeather} />        
         <WindContainer currentWeather={currentWeather} />
+        <div className="seven-day-forecast-container">
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[0]} />
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[1]} />
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[2]} />
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[3]} />
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[4]} />
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[5]} />
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[6]} />
+        </div>
       </>
 
     )

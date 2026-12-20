@@ -1,9 +1,5 @@
 const API_KEY = import.meta.env.VITE_API_KEY;
-
-/**
- * Returns an array of objects containing the high and low temperature for the next 7 days including the current day
- * @returns {[Object]}
- */
+// TODO last step: get the highs and lows for the next 7 days and render them on the page
 
 export const fetchWeeklyForecast = async (lat, lon) => {
 
@@ -13,6 +9,8 @@ export const fetchWeeklyForecast = async (lat, lon) => {
     );
 
     const data = await response.json();
+
+    
 
     return data;
   } catch (error) {

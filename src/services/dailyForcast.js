@@ -10,19 +10,6 @@ export const fetchDailyForecast = async (lat, lon) => {
     
     const data = await response.json();
     
-    // TODO get the highs and lows for each day
-    // let result = {
-    //   highs : [],
-    //   lows : []
-    // }
-
-    // Push the inital date
-    //result.highs.push(data[0].temp.max);
-    //result.lows.push(data[0].temp.min);
-
-    // Need to do a for loop call
-  
-
     return data;
 
   } catch (error) {

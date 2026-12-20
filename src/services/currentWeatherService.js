@@ -12,7 +12,7 @@ export const fetchCurrentWeather = async (lat, lon) => {
     )
 
   const data = response.json();
-  console.log(data);
+  
   return data;
 
   } catch (error) {

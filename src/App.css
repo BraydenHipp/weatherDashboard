@@ -60,3 +60,23 @@
   border-color: white;
   border-width: 1px;
 }
+
+/*
+  Seven Day Forecast x[
+*/
+
+.seven-day-forecast-container {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row;
+  width: 400px;
+  gap: 16px;
+}
+
+.seven-day-forecast {
+  border-style: solid;
+  border-color: rgb(182, 182, 182);
+  border-width: 2px;
+  border-radius: 7px;
+  
+}
