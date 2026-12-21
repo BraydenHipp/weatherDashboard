@@ -1,3 +1,4 @@
+// TODO add symbols
 import { UVIndexContainer } from './components/UVIndexContainer';
 import { fetchCurrentWeather } from './services/currentWeatherService';
 import { fetchGeolocation } from './services/geolocationService';
@@ -11,6 +12,7 @@ import { SunriseSunsetContainer } from './components/SunriseSunsetContainer';
 import { WindContainer } from './components/WindContainer';
 import { fetchWeeklyForecast } from './services/WeeklyForecast';
 import { SevenDayForecastComponent } from './components/SevenDayForecastComponent';
+import { DateContainer } from './components/DateContainer';
 import './App.css'
 
 function App() {
@@ -40,13 +42,12 @@ function App() {
   
       const currentWeather = await fetchCurrentWeather(lat, lon);
       setCurrentWeather(currentWeather);
-    
+      
       const dailyForecast = await fetchDailyForecast(lat, lon);
       setDailyWeather(dailyForecast);
-      
+
       const weeklyForecast = await fetchWeeklyForecast(lat, lon);
       SetSevenDayForecast(weeklyForecast);
-      console.log(weeklyForecast);
       
     } catch (error) {
       console.error('Error fetching API data from queryData', error);
@@ -61,12 +62,15 @@ function App() {
     return (
       <>
         <SearchBar onSearch={queryData}/>
-        <LocationBar geoLoc={geoLoc}/>
-        <SunriseSunsetContainer currentWeather={currentWeather}/>
-        <TempContainer currentWeather={currentWeather} dailyWeather={dailyWeather}/>
-        <FeelsLikeContainer currentWeather={currentWeather} dailyWeather={dailyWeather}/>
-        <UVIndexContainer currentWeather={currentWeather} />        
-        <WindContainer currentWeather={currentWeather} />
+        <LocationBar geoLoc={geoLoc} currentWeather={currentWeather}/>
+        <DateContainer currentWeather={currentWeather}/>
+        <div className="weather-data-container">
+          <SunriseSunsetContainer currentWeather={currentWeather} />
+          <TempContainer currentWeather={currentWeather} dailyWeather={dailyWeather} />
+          <FeelsLikeContainer currentWeather={currentWeather} dailyWeather={dailyWeather} />
+          <UVIndexContainer currentWeather={currentWeather} />        
+          <WindContainer currentWeather={currentWeather}/>
+        </div>
         <div className="seven-day-forecast-container">
           <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[0]} />
           <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[1]} />
@@ -75,6 +79,7 @@ function App() {
           <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[4]} />
           <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[5]} />
           <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[6]} />
+          <SevenDayForecastComponent dailyForcast={SevenDayForecast.data[7]} />
         </div>
       </>
 
@@ -83,7 +88,6 @@ function App() {
 
   return (
       <SearchBar onSearch={queryData}/>
-      
   )
 
 }

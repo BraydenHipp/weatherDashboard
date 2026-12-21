@@ -1,11 +1,32 @@
 /*
-  Temp Container
+  Weather data continer (everything but the location, top bar, and 7 day forecase)
 */
-.temp-container {
+
+.weather-data-container {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.sunrise-sunset-container,
+.temp-container,
+.feels-like-container,
+.UV-index-container,
+.wind-container {
   border-style: solid;
   border-color: white;    
   border-width: 1px;
+  width: 200px;
+  border-radius: 7px;
 }
+
+
+
+/*
+  Temp Container
+*/
+
 
 /*
   Feels Like Container
@@ -29,19 +50,43 @@
   Location Bar Container
 */
 .location-bar-container {
-  border-style: solid;
-  border-color: white;
-  border-width: 1px;
+  display: flex;
+  height: 50px;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 0px;
 }
+
+.location-bar {
+  font-size: 50px;
+  padding: 10px;
+}
+
+.main-temp {
+  font-size: 50px;
+  padding: 10px;
+}
+
+/*
+  Date Container
+*/
+.date-container {
+  display: flex;
+}
+
+.date {
+  font-size: 25px;
+  padding-top: 10px;
+  margin-left: 10px;
+}
+
 
 /*
   Search Bar
 */
 .search-bar-container {
-  border-style: solid;
-  border-color: white;
-  border-width: 1px;
 }
+
 
 /*
   UV Index Container
@@ -62,9 +107,8 @@
 }
 
 /*
-  Seven Day Forecast x[
+  Seven Day Forecast
 */
-
 .seven-day-forecast-container {
   display: flex;
   align-items: flex-start;

@@ -2,7 +2,6 @@ const API_KEY = import.meta.env.VITE_API_KEY;
 
 /**
  * Returns the latitude and longitude of a given city name and state code stored in an object
- * @returns {Object}
  */
 
 export const fetchGeolocation = async (cityName, stateCode) => {

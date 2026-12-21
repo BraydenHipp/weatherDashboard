@@ -2,13 +2,19 @@
 // What is passed in is a singular day
 export function SevenDayForecastComponent( { dailyForcast } ) {
 
+  const date = new Date(dailyForcast.dt * 1000);
+  const dayName = date.toLocaleDateString('en-US', { weekday: 'long' });
+  
   return (
     <div className="seven-day-forecast">
       <p>
-        { dailyForcast.temp.min }
+        {dayName}      
       </p>
       <p>
-        { dailyForcast.temp.max }
+        { Math.round(dailyForcast.temp.min) }
+      </p>
+      <p>
+        { Math.round(dailyForcast.temp.max) }
       </p>
     </div>
   )

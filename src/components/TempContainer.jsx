@@ -1,5 +1,4 @@
 export function TempContainer( {currentWeather, dailyWeather} ) {
-  // TODO need to add icons 
   return (
     <div className="temp-container">
       <p>

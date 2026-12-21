@@ -23,9 +23,9 @@ export function SearchBar( {onSearch} ) {
 
   return (
     <div className="search-bar-container">
-      <SearchButton onSearch={handleSearch}/>
       <SearchInput cityRef={cityRef}/>
       <StateDropdown stateRef={stateRef}/>
+      <SearchButton onSearch={handleSearch}/>
     </div>
   );
 }
