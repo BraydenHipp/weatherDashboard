@@ -4,7 +4,6 @@ export function SunriseSunsetContainer ( {currentWeather} ) {
   const sunset = new Date(currentWeather.data[0].sunset * 1000).toTimeString();
 
   // Formate the data
-  console.log(sunrise);
   const sunriseHours = parseInt(sunrise.substring(0, 2));
   const sunriseMinutes = sunrise.substring(3, 5);
   const formatedSunrise = sunriseHours.toString() + ":" + sunriseMinutes.toString();
@@ -16,11 +15,11 @@ export function SunriseSunsetContainer ( {currentWeather} ) {
 
   return (
     <div className="sunrise-sunset-container">
-      <p>
-        sunrise : {formatedSunrise} AM
+      <p className="sunrise">
+        Sunrise  {formatedSunrise} AM
       </p>
-      <p>
-        sunset : {formattedSunset} PM
+      <p className="sunset">
+        Sunset  {formattedSunset} PM
       </p>
     </div>
   )

@@ -2,20 +2,23 @@ export function FeelsLikeContainer( {currentWeather, dailyWeather} ) {
 
   return (
     <div className="feels-like-container">
+      <p className="feels-like-header">
+        Feels Like
+      </p>
       <p>
-        feels like : {currentWeather.data[0].feels_like}
+         {currentWeather.data[0].feels_like}
       </p>
 
-      <p>
-        feels like : morning {dailyWeather.data[0].feels_like.morn}
+      <p className="morning-feels-like">
+        morning {dailyWeather.data[0].feels_like.morn}
       </p>
 
-      <p>
-        feels like : evening {dailyWeather.data[0].feels_like.eve}
+      <p className="evening-feels-like">
+        evening {dailyWeather.data[0].feels_like.eve}
       </p>
 
-      <p>
-        feels like : night {dailyWeather.data[0].feels_like.night}
+      <p className="night-feels-like">
+        night {dailyWeather.data[0].feels_like.night}
       </p>
 
     </div>

@@ -3,10 +3,16 @@
 */
 
 .weather-data-container {
-  display: flex;
-  align-items: center;
+  display: grid;
+  align-items: start;
   flex-direction: row;
+  justify-content: space-between;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+  grid-template-areas:
+    "temp-container feels-like-container sunrise-sunset-container"
+    "temp-container wind-container UV-index-container"  ;
+    padding-top: 15px;
 }
 
 .sunrise-sunset-container,
@@ -14,11 +20,8 @@
 .feels-like-container,
 .UV-index-container,
 .wind-container {
-  border-style: solid;
-  border-color: white;    
-  border-width: 1px;
-  width: 200px;
   border-radius: 7px;
+  background-color: rgb(31, 30, 30);
 }
 
 
@@ -26,24 +29,68 @@
 /*
   Temp Container
 */
+.temp-container {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  flex-direction: column;
+  zoom: 1.5;
+  grid-area: temp-container;
+  height: 268px;
+}
 
+.temp-header {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+.weather-description,
+.current-temp {
+  border-top: 1px solid #505050;
+  width: 100%;
+}
+
+.icon {
+  margin-top: 0px;
+  width: 150px;
+}
 
 /*
   Feels Like Container
 */
 .feels-like-container {
-  border-style: solid;
-  border-color: white;
-  border-width: 1px;
+  zoom: 1.36;
+  grid-area: feels-like-container;
 }
+
+.feels-like-header {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.morning-feels-like,
+.evening-feels-like,
+.night-feels-like {
+  border-top: 1px solid #505050;
+}
+
 
 /*
   Sunrise Sunset Container
 */
 .sunrise-sunset-container {
-  border-style: solid;
-  border-color: white;
-  border-width: 1px;
+  display: inline-flex;
+  align-items: center;
+  zoom: 1.25;
+  grid-area: sunrise-sunset-container;
+  width: fit-content;
+  height: 160px;
+  justify-content: center;
+}
+
+.sunrise,
+.sunset {
+  font-size: 40px;
+  line-height: 110%;
 }
 
 /*
@@ -72,9 +119,17 @@
 */
 .date-container {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .date {
+  font-size: 25px;
+  padding-top: 10px;
+  margin-left: 10px;
+}
+
+.time {
   font-size: 25px;
   padding-top: 10px;
   margin-left: 10px;
@@ -91,19 +146,40 @@
 /*
   UV Index Container
 */
-.uv-index-container {
-  border-style: solid;
-  border-color: white;
-  border-width: 1px;
+.UV-index-container {
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+  zoom: 1.5;
+  grid-area: UV-index-container;
+  width: 243px;
+  height: 121px;
+  justify-content: center;
+  align-items: center;
+}
+
+.uv {
+  margin: 10px;
+  font-size: 50px;
 }
 
 /*
   Wind Container
 */
 .wind-container {
-  border-style: solid;
-  border-color: white;
-  border-width: 1px;
+  zoom: 1.5;
+  grid-area: wind-container
+}
+
+.wind-header {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.wind-gusts,
+.wind-degree {
+  border-top: 1px solid #505050;
+  width: 100%;
 }
 
 /*
@@ -113,14 +189,19 @@
   display: flex;
   align-items: flex-start;
   flex-direction: row;
-  width: 400px;
-  gap: 16px;
+  width: 100%;
+  gap: 10px;
+  padding-top: 40px;
 }
 
 .seven-day-forecast {
-  border-style: solid;
-  border-color: rgb(182, 182, 182);
+  background-color: ;
   border-width: 2px;
   border-radius: 7px;
-  
+  flex: 1;
+  background-color: rgb(31, 30, 30);
+}
+
+.forecast-image {
+  width: 100px;
 }

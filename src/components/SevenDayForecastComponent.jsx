@@ -4,6 +4,8 @@ export function SevenDayForecastComponent( { dailyForcast } ) {
 
   const date = new Date(dailyForcast.dt * 1000);
   const dayName = date.toLocaleDateString('en-US', { weekday: 'long' });
+
+  const imageURL = `https://openweathermap.org/img/wn/${dailyForcast.weather[0].icon}@4x.png`
   
   return (
     <div className="seven-day-forecast">
@@ -11,11 +13,12 @@ export function SevenDayForecastComponent( { dailyForcast } ) {
         {dayName}      
       </p>
       <p>
-        { Math.round(dailyForcast.temp.min) }
+        Min: { Math.round(dailyForcast.temp.min) }
       </p>
       <p>
-        { Math.round(dailyForcast.temp.max) }
+        Max: { Math.round(dailyForcast.temp.max) }
       </p>
+      <img src={imageURL} className="forecast-image"></img>
     </div>
   )
 

@@ -1,4 +1,4 @@
-// TODO add symbols
+// TODO add automatic state refresh
 import { UVIndexContainer } from './components/UVIndexContainer';
 import { fetchCurrentWeather } from './services/currentWeatherService';
 import { fetchGeolocation } from './services/geolocationService';
@@ -22,6 +22,8 @@ function App() {
   const [geoLoc, setGeoLoc] = useState(null);
   const [dailyWeather, setDailyWeather] = useState(null);
   const [SevenDayForecast, SetSevenDayForecast] = useState(null);
+  
+  
   
   const queryData = async ( {cityName, stateCode} ) => {
 
@@ -48,7 +50,7 @@ function App() {
 
       const weeklyForecast = await fetchWeeklyForecast(lat, lon);
       SetSevenDayForecast(weeklyForecast);
-      
+      console.log(SevenDayForecast);
     } catch (error) {
       console.error('Error fetching API data from queryData', error);
     } finally {
@@ -57,6 +59,8 @@ function App() {
 
 
   }
+
+
   
   if (loading === false) {
     return (
